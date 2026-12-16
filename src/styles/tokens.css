@@ -63,10 +63,20 @@
   --color-primary: var(--k-burgundy-300); --color-primary-strong: #F59AB8; --color-on-primary: var(--k-plum-900);
   --color-focus: var(--k-burgundy-300); --color-success: #6FD3A6; --color-warning: #F2C46B; --color-danger: #FF8A80;
 } }
-:root[data-theme='dark'] {
+.theme-scope[data-theme='dark'], :root[data-theme='dark'] {
   --color-bg: var(--k-plum-900); --color-surface: var(--k-plum-800); --color-surface-muted: var(--k-plum-700);
   --color-border: #4A2340; --color-text: #F2E9EC; --color-text-muted: #C9B8C0;
   --color-primary: var(--k-burgundy-300); --color-primary-strong: #F59AB8; --color-on-primary: var(--k-plum-900);
   --color-focus: var(--k-burgundy-300); --color-success: #6FD3A6; --color-warning: #F2C46B; --color-danger: #FF8A80;
 }
+
+/* Ámbito de tema para vistas previas: fuerza un tema dentro de un contenedor (catálogo de componentes, ADR 0021). */
+.theme-scope[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: var(--k-ivory-50); --color-surface: var(--k-white); --color-surface-muted: #F3ECEA;
+  --color-border: #E4DADA; --color-text: var(--k-charcoal-900); --color-text-muted: #6B6470;
+  --color-primary: var(--k-burgundy-500); --color-primary-strong: var(--k-burgundy-700); --color-on-primary: var(--k-white);
+  --color-focus: #A00038; --color-success: #1E6B4A; --color-warning: #8A5A00; --color-danger: #B3261E;
+}
+.theme-scope[data-theme='dark'] { color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) { :root { --duration-fast: 0ms; --duration-base: 0ms; } }
