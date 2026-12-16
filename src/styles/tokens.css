@@ -1,0 +1,72 @@
+/* Kousui · tokens de diseño v0.1 (F1, 16-12-2026)
+   Colores de marca aprobados por Pablo. Contrastes medidos (WCAG 2.x):
+   claro:  texto #1A1923 sobre #FAF7F5 = 16,3:1 · primario #A00038 sobre #FAF7F5 = 7,7:1 · texto suave #6B6470 = 5,4:1
+   oscuro: texto #F2E9EC sobre #1F0016 = 16,5:1 · primario #E8608C sobre #1F0016 = 6,1:1 (y 5,6:1 sobre #2B0A20) · dorado = 10,6:1
+   El dorado #DCBA80 sobre claro (1,85:1) es solo decorativo, nunca texto. */
+:root {
+  /* Marca (fijos) */
+  --k-burgundy-500: #A00038;
+  --k-burgundy-700: #5F0026;
+  --k-burgundy-300: #E8608C;
+  --k-plum-900: #1F0016;
+  --k-plum-800: #2B0A20;
+  --k-plum-700: #3C1530;
+  --k-charcoal-900: #1A1923;
+  --k-gold-300: #DCBA80;
+  --k-ivory-50: #FAF7F5;
+  --k-white: #FFFFFF;
+
+  /* Semánticos: tema claro (por defecto) */
+  --color-bg: var(--k-ivory-50);
+  --color-surface: var(--k-white);
+  --color-surface-muted: #F3ECEA;
+  --color-border: #E4DADA;
+  --color-text: var(--k-charcoal-900);
+  --color-text-muted: #6B6470;
+  --color-primary: var(--k-burgundy-500);
+  --color-primary-strong: var(--k-burgundy-700);
+  --color-on-primary: var(--k-white);
+  --color-accent: var(--k-gold-300);       /* decorativo */
+  --color-success: #1E6B4A;
+  --color-warning: #8A5A00;
+  --color-danger: #B3261E;
+  --color-focus: #A00038;
+
+  /* Tipografía (Google Fonts, licencia OFL) */
+  --font-display: 'Playfair Display', 'Times New Roman', serif;   /* títulos, en línea con el wordmark */
+  --font-body: 'Montserrat', 'Segoe UI', system-ui, sans-serif;  /* texto, como el eslogan */
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --leading-tight: 1.2; --leading-normal: 1.5;
+  --tracking-caps: 0.12em;                 /* rótulos en mayúsculas */
+
+  /* Espaciado (base 4 px), radios, sombras */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(26 25 35 / .06), 0 2px 8px rgb(26 25 35 / .06);
+  --shadow-2: 0 8px 24px rgb(26 25 35 / .12);
+
+  /* Interacción y layout */
+  --touch-min: 44px;                       /* WCAG 2.2 objetivo táctil */
+  --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-focus);
+  --bp-sm: 360px; --bp-md: 768px; --bp-lg: 1024px; --bp-xl: 1440px;
+  --duration-fast: 120ms; --duration-base: 200ms;
+  --image-ratio-bottle: 4 / 5;             /* misma proporción para placeholder y foto real */
+}
+
+/* Tema oscuro "ciruela": sigue al sistema salvo que el usuario elija otro en su perfil */
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark; } }
+:root[data-theme='dark'] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) {
+  --color-bg: var(--k-plum-900); --color-surface: var(--k-plum-800); --color-surface-muted: var(--k-plum-700);
+  --color-border: #4A2340; --color-text: #F2E9EC; --color-text-muted: #C9B8C0;
+  --color-primary: var(--k-burgundy-300); --color-primary-strong: #F59AB8; --color-on-primary: var(--k-plum-900);
+  --color-focus: var(--k-burgundy-300); --color-success: #6FD3A6; --color-warning: #F2C46B; --color-danger: #FF8A80;
+} }
+:root[data-theme='dark'] {
+  --color-bg: var(--k-plum-900); --color-surface: var(--k-plum-800); --color-surface-muted: var(--k-plum-700);
+  --color-border: #4A2340; --color-text: #F2E9EC; --color-text-muted: #C9B8C0;
+  --color-primary: var(--k-burgundy-300); --color-primary-strong: #F59AB8; --color-on-primary: var(--k-plum-900);
+  --color-focus: var(--k-burgundy-300); --color-success: #6FD3A6; --color-warning: #F2C46B; --color-danger: #FF8A80;
+}
+@media (prefers-reduced-motion: reduce) { :root { --duration-fast: 0ms; --duration-base: 0ms; } }
