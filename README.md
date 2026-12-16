@@ -48,6 +48,20 @@ Para correr los E2E en Windows sin descargar navegadores: `$env:PW_CHANNEL='msed
 `src/components/registry.ts` y sus ejemplos a `registry.examples.tsx`. `src/components/registry.test.ts` falla si
 falta alguno de estos pasos.
 
+## Contrato con la API
+
+`openapi/kosui-api.json` es una copia del OpenAPI de `kosui-api`; `src/lib/api/schema.d.ts` se genera desde ahí y
+`src/lib/api/client.ts` expone un cliente tipado (`openapi-fetch`).
+
+- `pnpm api:sync`: regenera el contrato desde `../kosui-api` (deben estar uno al lado del otro) y los tipos.
+- `pnpm api:generate`: solo regenera los tipos. El CI completo falla si no están al día con el contrato.
+
+## CI (GitHub Actions)
+
+Mismo esquema que `kosui-api`: un clasificador (`scripts/ci/classify.mjs`) elige el pipeline. El ligero corre
+typecheck, lint, formato, pruebas unitarias (incluido el test de registro de componentes) y build. El completo suma la
+verificación del contrato con la API, `pnpm audit` y E2E con axe en móvil y escritorio.
+
 ## PWA
 
 `src/app/manifest.ts` publica el manifest y `public/sw.js` es el service worker (solo en producción): página sin
