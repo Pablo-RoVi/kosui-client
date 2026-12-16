@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     'test-results/**',
     'playwright-report/**',
     'src/lib/api/schema.d.ts',
+    'scripts/ci/*.mjs',
   ]),
 ]);
 

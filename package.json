@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "api:generate": "openapi-typescript openapi/kosui-api.json -o src/lib/api/schema.d.ts",
+    "api:sync": "pnpm --dir ../kosui-api openapi:generate ../kosui-client/openapi/kosui-api.json && pnpm api:generate"
   },
   "dependencies": {
     "next": "16.5.2",
