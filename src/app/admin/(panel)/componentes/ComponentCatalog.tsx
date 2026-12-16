@@ -162,7 +162,7 @@ function ComponentDetail({ entry }: { entry: ComponentEntry }) {
         Propiedades
       </h2>
       {entry.props.length ? (
-        <div className="overflow-x-auto">
+        <div role="region" aria-label="Propiedades" tabIndex={0} className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs text-text-muted">
