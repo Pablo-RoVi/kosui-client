@@ -34,7 +34,7 @@ export default async function TokensPage() {
             <h2 id={`g-${group}`} className="mb-2 text-xl">
               {group}
             </h2>
-            <div className="overflow-x-auto">
+            <div role="region" aria-label={`Tokens: ${group}`} tabIndex={0} className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs text-text-muted">
