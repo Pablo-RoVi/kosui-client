@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Montserrat, Playfair_Display } from 'next/font/google';
 import { themeInitScript } from '@/lib/theme';
 import { ServiceWorkerRegistration } from '@/lib/pwa/ServiceWorkerRegistration';
+import { InspectorOverlay } from '@/lib/inspector/InspectorOverlay';
+import { isAdminEnabled } from '@/lib/admin';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -45,6 +47,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-dvh bg-bg text-text antialiased">
         {children}
         <ServiceWorkerRegistration />
+        {/* El inspector solo se incluye si el panel admin está habilitado (F2: variable local; F5: rol admin). */}
+        {isAdminEnabled() && <InspectorOverlay />}
       </body>
     </html>
   );
